@@ -1,0 +1,8 @@
+/landmark_images/*
+/checkpoints/*
+/.pytest_cache/*
+/src/__pycache__/*
+/mean_and_std.pt
+/starter-source/
+/.ipynb_checkpoints/
+/*.tar.gz
