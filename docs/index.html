@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UdaciLandmark</title>
+  <style>
+    :root {
+      --sand: #f3eadb;
+      --paper: #fffaf2;
+      --ink: #1f2a2c;
+      --muted: #5c6668;
+      --copper: #a74c2c;
+      --forest: #284b46;
+      --line: rgba(31, 42, 44, 0.12);
+      --shadow: 0 18px 50px rgba(31, 42, 44, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Aptos", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(167, 76, 44, 0.18), transparent 34%),
+        radial-gradient(circle at right center, rgba(40, 75, 70, 0.16), transparent 30%),
+        linear-gradient(180deg, var(--sand), #f7f1e6 45%, #f9f5ee 100%);
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    .hero {
+      display: grid;
+      gap: 28px;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: rgba(255, 250, 242, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-copy {
+      padding: 32px;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.78rem;
+      color: var(--copper);
+      margin: 0 0 14px;
+    }
+
+    h1, h2 {
+      margin: 0;
+      line-height: 1.05;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4.8rem);
+    }
+
+    h2 {
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      margin-bottom: 18px;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 1rem;
+    }
+
+    .metrics {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(2, 1fr);
+      padding: 24px;
+    }
+
+    .metric {
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(243,234,219,0.9));
+      border: 1px solid var(--line);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 2rem;
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-bottom: 28px;
+    }
+
+    .panel {
+      padding: 24px;
+    }
+
+    .panel ul {
+      padding-left: 18px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .gallery {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: 0.9fr 1.1fr;
+      margin-bottom: 28px;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+      display: block;
+      border: 1px solid var(--line);
+    }
+
+    .links {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .link-card {
+      padding: 22px;
+      transition: transform 160ms ease, border-color 160ms ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(167, 76, 44, 0.35);
+    }
+
+    .link-card span {
+      display: block;
+      color: var(--copper);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 10px;
+    }
+
+    .link-card strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .gallery,
+      .grid,
+      .links {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <article class="card hero-copy">
+        <p class="eyebrow">Udacity Deep Learning Project 2</p>
+        <h1>UdaciLandmark</h1>
+        <p>This project builds landmark recognition two ways: a custom CNN trained from scratch and a stronger transfer-learning pipeline based on <code>resnet18</code>. The final submission also exports TorchScript predictors, demonstrates an external Eiffel Tower query image, and adds feature-based image retrieval as a standout extension.</p>
+      </article>
+      <aside class="card metrics">
+        <div class="metric">
+          <strong>50.0%</strong>
+          Scratch CNN test accuracy
+        </div>
+        <div class="metric">
+          <strong>78.8%</strong>
+          Transfer-model test accuracy
+        </div>
+        <div class="metric">
+          <strong>0.9878</strong>
+          External Eiffel Tower prediction confidence
+        </div>
+        <div class="metric">
+          <strong>Top-5</strong>
+          Retrieval matches all landed in the Eiffel Tower class
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid">
+      <article class="card panel">
+        <h2>What’s Included</h2>
+        <ul>
+          <li>Executed scratch, transfer, and app notebooks</li>
+          <li>Reusable training script and retrieval helper in <code>src/</code></li>
+          <li>Experiment tracking artifacts for baseline and tuned runs</li>
+        </ul>
+      </article>
+      <article class="card panel">
+        <h2>Standout Work</h2>
+        <ul>
+          <li>Experiment table comparing underfit and tuned scratch runs</li>
+          <li>Two-stage transfer fine-tuning with a large validation-loss drop</li>
+          <li>Penultimate-feature image retrieval against the landmark dataset</li>
+        </ul>
+      </article>
+      <article class="card panel">
+        <h2>Deployment Surface</h2>
+        <ul>
+          <li>Static notebook exports for quick review</li>
+          <li>Minimal GitHub Pages workflow in <code>.github/workflows/pages.yml</code></li>
+          <li>App notebook showing a non-dataset example prediction</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="gallery">
+      <article class="card panel">
+        <h2>External Sample</h2>
+        <p>The saved app demo uses a separate CC0 Eiffel Tower image, not one of the Udacity train or test images.</p>
+        <img src="assets/eiffel_tower_publicdomain.jpg" alt="External Eiffel Tower sample image used for the app demo.">
+      </article>
+      <article class="card panel">
+        <h2>Retrieval Demo</h2>
+        <p>The retrieval extension embeds the external query image and returns the nearest dataset images by feature similarity instead of relying only on the final class logits.</p>
+        <img src="assets/retrieval_demo.png" alt="Retrieval montage showing the external Eiffel Tower query and the top similar landmark images.">
+      </article>
+    </section>
+
+    <section class="links">
+      <a class="card link-card" href="scratch.html">
+        <span>Notebook</span>
+        <strong>Scratch CNN Report</strong>
+        <p>Data preprocessing, custom architecture, experiment table, and TorchScript export.</p>
+      </a>
+      <a class="card link-card" href="transfer.html">
+        <span>Notebook</span>
+        <strong>Transfer Learning Report</strong>
+        <p>Two-stage fine-tuning, confusion matrix, retrieval extension, and external-sample analysis.</p>
+      </a>
+      <a class="card link-card" href="app.html">
+        <span>Notebook</span>
+        <strong>App Demo</strong>
+        <p>Interactive upload widget plus a saved example run on the external Eiffel Tower image.</p>
+      </a>
+    </section>
+  </main>
+</body>
+</html>
