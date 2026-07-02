@@ -3,8 +3,13 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 import numpy as np
 import torch
@@ -20,7 +25,6 @@ from src.train import train_one_epoch, valid_one_epoch
 from src.transfer import get_model_transfer_learning
 
 
-ROOT = Path(__file__).resolve().parents[1]
 CHECKPOINTS = ROOT / "checkpoints"
 ARTIFACTS = ROOT / "artifacts"
 METRICS_DIR = ARTIFACTS / "metrics"
@@ -79,14 +83,13 @@ def train_experiment(
     checkpoint_path: Path,
     start_epoch: int = 1,
     history: list[EpochMetrics] | None = None,
+    best_valid: float | None = None,
 ) -> list[EpochMetrics]:
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
         optimizer, mode="min", factor=0.5, patience=2
     )
     metrics = [] if history is None else history
-    best_valid = None if not checkpoint_path.exists() else float("inf")
-
-    if checkpoint_path.exists():
+    if checkpoint_path.exists() and best_valid is None:
         checkpoint_path.unlink()
 
     for epoch in range(start_epoch, start_epoch + epochs):
@@ -183,6 +186,7 @@ def run_transfer() -> dict:
         checkpoint_path=checkpoint_path,
         history=history,
     )
+    best_valid = min(item.valid_loss for item in history)
 
     for name, param in model.named_parameters():
         if name.startswith("layer4") or name.startswith("fc"):
@@ -202,6 +206,7 @@ def run_transfer() -> dict:
         checkpoint_path=checkpoint_path,
         start_epoch=len(history) + 1,
         history=history,
+        best_valid=best_valid,
     )
 
     best_model = get_model_transfer_learning("resnet18", n_classes=50)

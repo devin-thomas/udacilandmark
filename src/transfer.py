@@ -8,8 +8,12 @@ def get_model_transfer_learning(model_name="resnet18", n_classes=50):
 
     # Get the requested architecture
     if hasattr(models, model_name):
-
-        model_transfer = getattr(models, model_name)(pretrained=True)
+        model_builder = getattr(models, model_name)
+        try:
+            weights = models.get_model_weights(model_builder).DEFAULT
+            model_transfer = model_builder(weights=weights)
+        except Exception:
+            model_transfer = model_builder(pretrained=True)
 
     else:
 

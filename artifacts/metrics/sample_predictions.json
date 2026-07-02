@@ -1,0 +1,22 @@
+[
+  {
+    "label": "16.Eiffel_Tower",
+    "probability": 0.9878230094909668
+  },
+  {
+    "label": "14.Terminal_Tower",
+    "probability": 0.005248504690825939
+  },
+  {
+    "label": "19.Vienna_City_Hall",
+    "probability": 0.0025169779546558857
+  },
+  {
+    "label": "39.Gateway_of_India",
+    "probability": 0.0014737368328496814
+  },
+  {
+    "label": "17.Changdeokgung",
+    "probability": 0.0002782398951239884
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "path": "landmark_images\\train\\16.Eiffel_Tower\\6525b7f9d4fbcbfa.jpg",
+    "label": "16.Eiffel_Tower",
+    "score": 0.9003310203552246
+  },
+  {
+    "path": "landmark_images\\train\\16.Eiffel_Tower\\116cf1396dc6cc11.jpg",
+    "label": "16.Eiffel_Tower",
+    "score": 0.8911534547805786
+  },
+  {
+    "path": "landmark_images\\train\\16.Eiffel_Tower\\782b46636d430c4b.jpg",
+    "label": "16.Eiffel_Tower",
+    "score": 0.8905078172683716
+  },
+  {
+    "path": "landmark_images\\train\\16.Eiffel_Tower\\4084aa02a1539ffd.jpg",
+    "label": "16.Eiffel_Tower",
+    "score": 0.885709822177887
+  },
+  {
+    "path": "landmark_images\\train\\16.Eiffel_Tower\\4fdc3520839f0d4f.jpg",
+    "label": "16.Eiffel_Tower",
+    "score": 0.8797332644462585
+  }
+]
